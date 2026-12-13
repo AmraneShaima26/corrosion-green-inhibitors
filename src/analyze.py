@@ -58,25 +58,6 @@ p["ecorr_shift_mV"] = p.ecorr_mV - p.ecorr_mV[p.c_mg_L == 0].iloc[0]
 p["rate_mm_y_from_icorr"] = 3.27e-3 * (p.icorr_nA_cm2 / 1000) * EQ_WEIGHT / DENSITY
 print(p.round(4).to_string(index=False))
 
-raw = pd.read_csv(root / "data/polarization_ginger800_raw.csv")
-print("Potential at current minimum (ginger 800 mg/L):", raw.potential_mV[raw.log10_i_nA_cm2.idxmin()], "mV")
-f, a = plt.subplots()
-a.plot(raw.potential_mV, raw.log10_i_nA_cm2)
-a.set_xlabel("Potential (mV)"); a.set_ylabel("log10 i (nA/cm2)")
-f.tight_layout(); f.savefig(root / "figures/polarization_ginger800.png", dpi=200)
-
-m = pd.read_csv(root / "data/mass_loss_turmeric_raw.csv")
-m = m.merge(ts[ts.extract == "turmeric"], on=["c_mg_L", "time_h"])
-diff = (m.mass_loss_g / (m.area_cm2 * m.time_h) - m.rate_g_cm2_h).abs().max()
-print(f"Turmeric: max gap between raw and tabulated rates = {diff:.1e} g/cm2.h")
-
-g = pd.read_csv(root / "data/mass_loss_ginger_raw.csv")
-g = g.merge(ts[ts.extract == "ginger"], on=["c_mg_L", "time_h"])
-g["rate_from_raw"] = g.mass_loss_g / (g.area_cm2 * g.time_h)
-off = g[(g.rate_from_raw - g.rate_g_cm2_h).abs() > 5e-6]
-print("Ginger: rows where raw and tabulated rates differ by > 5e-6:")
-print(off[["c_mg_L", "time_h", "mass_loss_g", "area_cm2", "rate_g_cm2_h", "rate_from_raw"]].to_string(index=False) if len(off) else "none")
-
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.5))
 for n in ("blank", "ginger800", "turmeric1000"):
     c = pd.read_csv(root / f"data/pol_{n}.csv")

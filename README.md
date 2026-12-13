@@ -1,6 +1,15 @@
 # Ginger and turmeric extracts as corrosion inhibitors for A60 steel in 1.5 M HCl
 
-Reanalysis in Python of the experimental data from a Master's thesis in process engineering (Batna 2 University, 2023).
+A critical reanalysis, in Python, of the experimental data from a co-authored Master's thesis in process engineering (Batna 2 University, 2023).
+
+## Key findings
+- Highest tested gravimetric efficiency at 4 h: ginger 73.5 % (800 mg/L), turmeric 89.2 % (1000 mg/L). Single coupon per condition.
+- The Langmuir model is not supported by the data.
+- Blank corrosion rates from mass loss and Tafel analysis differ by a factor of about 200.
+- The turmeric polarization signal is at the recording resolution, so its 99.6 % efficiency is not reliable.
+- The raw files show a scan rate of 60 mV/min, not the 10 mV/min stated in the thesis.
+
+![Polarization and open circuit potential curves](figures/electrochemistry_raw.png)
 
 Repository author: Chaima Amrane.
 
@@ -12,16 +21,14 @@ Repository author: Chaima Amrane.
 - **Acknowledgement:** Dr. Oulmi Kafia (Batna 1 University) helped with the VoltaMaster data.
 - **Code and reanalysis:** prepared with AI assistance (Claude).
 
-> **Status: draft. Do not publish until the open questions below are resolved.**
-
 ## Methods
+Gravimetry (mass loss), open circuit potential and potentiodynamic polarization. Extract concentrations from 200 to 1000 mg/L.
+
 **Extracts.** Ginger and turmeric were obtained as dried pieces, washed, dried and coarsely ground. 20 g of ginger or turmeric powder in 500 mL of 1 M HCl, stirred for 1 h, left for 24 h, filtered on Whatman paper, without heating. Test concentrations were obtained by diluting these stocks. How the final acid concentration was kept at 1.5 M is not documented (adding the 1 M stock to 1.5 M HCl would give about 1.49 M at 1000 mg/L). Concentrations (mg/L) are therefore plant powder equivalents (nominal loading: 40 g of powder per litre of initial solvent; the filtrate volume was not recorded), not measured dry extract.
 
 **Test conditions.** 50 mL of solution per coupon, not replaced during the 24 h. Room temperature (not recorded). One coupon per condition, no independent replicates. The same blank values are reported for both extracts.
 
-Gravimetry (mass loss), open circuit potential and potentiodynamic polarization, at room temperature. Extract concentrations from 200 to 1000 mg/L.
-
-Mass loss was measured on the same coupon at each step: removed at 4, 8, 12, 16, 20 and 24 h, washed, scrubbed with an abrasive pad, weighed and reimmersed (author's account; the thesis text mentions a soft toothbrush). Values are therefore cumulative, and scrubbing may remove some metal and disturb the inhibitor film. Time points are not independent, and the metal lost to scrubbing alone was not measured.
+Mass loss was measured on the same coupon at each step: removed at 4, 8, 12, 16, 20 and 24 h, washed, scrubbed with an abrasive pad, weighed and reimmersed (as recalled by the repository author; the thesis text mentions a soft toothbrush). Values are therefore cumulative, and scrubbing may remove some metal and disturb the inhibitor film. Time points are not independent, and the metal lost to scrubbing alone was not measured.
 
 ## Main gravimetric results (4 h, single coupon per condition)
 | Extract | Highest tested efficiency at | Inhibition efficiency |
@@ -36,7 +43,7 @@ Mass losses were recorded to 0.01 g. At the lowest values (0.02 g) this gives a 
 ## Polarization (checked against VoltaMaster 4 screenshots and reports, 8 May 2023)
 The tabulated Ecorr, Rp, Tafel slopes and icorr match the instrument reports. The scans ran from -200 to +500 mV (blank) and -100 to +600 mV (inhibitor), not over the range stated in the thesis protocol.
 
-Read the inhibition efficiencies (99.2 % ginger, 99.6 % turmeric) with caution: the turmeric curve is very noisy, with several current minima, and the Tafel results depend on the fitting window (two fits of the blank give icorr of 14.1 and 14.4 uA/cm2, and a cathodic slope of -22 and -33 mV/decade; values from the two instrument text reports, whose raw curve is not included).
+Read the inhibition efficiencies (99.2 % ginger, 99.6 % turmeric) with caution: the turmeric curve is very noisy, with several current minima, and the Tafel results depend on the fitting window (two fits of the blank give icorr of 14.1 and 14.4 uA/cm2, and a cathodic slope of -22 and -33 mV/decade; values from the two instrument text reports).
 
 Full polarization and OCP curves for the three conditions were extracted from the original VoltaLab `.CRV` files (`data/pol_*.csv`, `data/ocp_*.csv`, figure `figures/electrochemistry_raw.png`). They show:
 - A potential step of 2.4 mV every 2.4 s, that is a scan rate of 1 mV/s (60 mV/min), not the 10 mV/min stated in the thesis.
@@ -50,7 +57,7 @@ The corrosion rate from icorr uses a density of 7.85 g/cm3 (the instrument used 
     pip install -r requirements.txt
     python src/analyze.py
 
-## Open questions
+## Known limitations and open questions
 1. **Langmuir fit.** Surface coverage is assumed equal to efficiency/100; it was not measured. With all five concentrations at 4 h, the fit is poor (R2 = 0.39 ginger, 0.12 turmeric, with a negative slope for turmeric). The thesis values of Kads and free energy of adsorption are not reproduced.
 2. **Gravimetry vs polarization.** The blank corrosion rate is about 34 mm/y by mass loss and 0.17 mm/y by Tafel analysis. The gap is unexplained.
 3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV, see `data/ocp_*.csv`). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors, and the data are not sufficient to classify either extract.
