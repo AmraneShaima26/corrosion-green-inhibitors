@@ -64,3 +64,13 @@ The corrosion rate from icorr uses a density of 7.85 g/cm3 (the instrument used 
 4. **Immersion time.** Mass loss was measured cumulatively at 4, 8, 12, 16, 20 and 24 h. The thesis protocol says all tests lasted 4 h, and its table captions say "after 24 hours" although the rows cover 4 to 24 h.
 5. **Units.** Rates are labelled mg/cm2.h in one table; the values are consistent with g/cm2.h.
 6. **One value differs from the original spreadsheet.** Turmeric, 400 mg/L, 16 h: the spreadsheet gives a rate of 0.002464 g/cm2.h and an efficiency of -1.25 %; the thesis table gives 0.002422 and +0.43 %. The spreadsheet value follows from the recorded mass loss (0.60 g).
+
+## Proposed protocol for a repeat study
+These steps have not been performed. They address the limitations listed above.
+
+1. **Extracts.** Prepare them in the test acid (1.5 M HCl). Evaporate a measured volume of filtrate to determine the dry extract content, and report concentrations on that basis.
+2. **Mass loss.** Use a separate coupon for each concentration and immersion time, in triplicate. Weigh to 0.1 mg and report the mean and standard deviation.
+3. **Cleaning.** Follow ASTM G1 and clean an uncorroded control coupon to measure the metal removed by cleaning.
+4. **Test conditions.** Control and record the temperature. Increase the solution volume: 50 mL for about 15 cm2 is about 3 mL/cm2, well below the minimum ratios cited in ASTM G31 (20 to 40 mL/cm2).
+5. **Electrochemistry.** Record the exposed electrode area, let the open circuit potential stabilize, scan slowly (for example 10 mV/min) with a current range suited to the signal, and run each condition at least three times. Check the electrical contact and the reference electrode before each run.
+6. **Complementary methods.** Electrochemical impedance spectroscopy to compare with the polarization results; surface analysis (SEM) and chemical characterization of the extracts (for example HPLC) before proposing a mechanism.
