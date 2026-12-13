@@ -1,1 +1,53 @@
-# -corrosion-green-inhibitors
+# Ginger and turmeric extracts as corrosion inhibitors for A60 steel in 1.5 M HCl
+
+Reanalysis in Python of the experimental data from a Master's thesis in process engineering (Batna 2 University, 2023).
+
+Repository author: Chaima Amrane.
+
+## Authorship and contributions
+- **Master's thesis (defended 4 July 2023):** Chaima Amrane and Laid Saouli.
+- **Chaima Amrane:** all turmeric experiments and the related work.
+- **Laid Saouli:** the ginger experiments.
+- **Supervisor:** Dr. Hamada Abla (Batna 2 University).
+- **Acknowledgement:** Dr. Oulmi Kafia (Batna 1 University) helped with the VoltaMaster data.
+- **Code and reanalysis:** prepared with AI assistance (Claude).
+
+> **Status: draft. Do not publish until the open questions below are resolved.**
+
+## Methods
+**Extracts.** Ginger and turmeric were obtained as dried pieces, washed, dried and coarsely ground. 20 g of ginger or turmeric powder in 500 mL of 1 M HCl, stirred for 1 h, left for 24 h, filtered on Whatman paper, without heating. Test solutions were diluted from these stocks into the 1.5 M HCl medium. Concentrations (mg/L) are therefore plant powder equivalents (stock: 40 g/L), not dry extract.
+
+**Test conditions.** 50 mL of solution per coupon, not replaced during the 24 h. Room temperature (not recorded). One coupon per condition, no independent replicates. The same blank values are reported for both extracts.
+
+Gravimetry (mass loss), open circuit potential and potentiodynamic polarization, at room temperature. Extract concentrations from 200 to 1000 mg/L.
+
+Mass loss was measured on the same coupon at each step: removed at 4, 8, 12, 16, 20 and 24 h, washed, scrubbed with an abrasive pad, weighed and reimmersed (author's account; the thesis text mentions a soft toothbrush). Values are therefore cumulative, and scrubbing may remove some metal and disturb the inhibitor film. Time points are not independent, and the metal lost to scrubbing alone was not measured.
+
+## Main gravimetric results (4 h)
+| Extract | Best concentration | Inhibition efficiency |
+|---|---|---|
+| Ginger | 800 mg/L | 73.5 % |
+| Turmeric | 1000 mg/L | 89.2 % |
+
+The response is not monotonic with concentration for either extract.
+
+Mass losses were recorded to 0.01 g. At the lowest values (0.02 g) this gives a wide uncertainty: turmeric at 1000 mg/L, 4 h, lies roughly between 86 and 92 %. Raw mass losses and areas are included for both extracts and the blank (`data/mass_loss_*_raw.csv`). All ginger rates in the thesis match them.
+
+## Polarization (checked against VoltaMaster 4 screenshots and reports, 8 May 2023)
+The tabulated Ecorr, Rp, Tafel slopes and icorr match the instrument reports. The scans ran from -200 to +500 mV (blank) and -100 to +600 mV (inhibitor), not over the range stated in the thesis protocol.
+
+Read the inhibition efficiencies (99.2 % ginger, 99.6 % turmeric) with caution: the turmeric curve is very noisy, with several current minima, and the Tafel results depend on the fitting window (two fits of the blank give icorr of 14.1 and 14.4 uA/cm2, and a cathodic slope of -22 and -33 mV).
+
+Raw curve points are available for ginger at 800 mg/L only (`data/polarization_ginger800_raw.csv`).
+
+## Run
+    pip install -r requirements.txt
+    python src/analyze.py
+
+## Open questions
+1. **Langmuir fit.** With all five concentrations at 4 h, the fit is poor (R2 = 0.39 ginger, 0.12 turmeric, with a negative slope for turmeric). The thesis values of Kads and free energy of adsorption are not reproduced.
+2. **Gravimetry vs polarization.** The blank corrosion rate is about 34 mm/y by mass loss and 0.17 mm/y by Tafel analysis. The gap is unexplained.
+3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors.
+4. **Immersion time.** Mass loss was measured cumulatively at 4, 8, 12, 16, 20 and 24 h. The thesis statements "4 h for all tests" and "after 24 hours" are both inaccurate.
+5. **Units.** Rates are labelled mg/cm2.h in one table; the values are consistent with g/cm2.h.
+6. **One value differs from the original spreadsheet.** Turmeric, 400 mg/L, 16 h: the spreadsheet gives a rate of 0.002464 g/cm2.h and an efficiency of -1.25 %; the thesis table gives 0.002422 and +0.43 %. The spreadsheet value follows from the recorded mass loss (0.60 g).

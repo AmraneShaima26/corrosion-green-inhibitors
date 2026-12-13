@@ -1,0 +1,4 @@
+system,c_mg_L,ecorr_mV,rp_kohm_cm2,ba_mV,bc_mV,icorr_nA_cm2,ie_reported_pct
+blank,0,-168.4,1.43,70.1,-32.7,14420.3,
+ginger,800,378.3,172.10,50.5,-202.7,114.5518,99.20
+turmeric,1000,50.6,713.11,445.4,-224.1,52.5406,99.63

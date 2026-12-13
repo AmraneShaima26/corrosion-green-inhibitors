@@ -1,0 +1,13 @@
+extract,c_mg_L,mass_loss_g,area_cm2,rate_mm_y_reported
+ginger,0,0.19,15.48,34.20
+ginger,200,0.14,15.17,25.71
+ginger,400,0.14,15.35,25.41
+ginger,600,0.13,15.38,23.55
+ginger,800,0.05,15.35,9.07
+ginger,1000,0.10,15.23,18.29
+turmeric,0,0.19,15.48,34.20
+turmeric,200,0.16,15.30,29.14
+turmeric,400,0.18,15.22,32.95
+turmeric,600,0.09,15.25,16.44
+turmeric,800,0.12,15.11,22.13
+turmeric,1000,0.02,15.10,3.69
