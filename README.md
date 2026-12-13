@@ -15,7 +15,7 @@ Repository author: Chaima Amrane.
 > **Status: draft. Do not publish until the open questions below are resolved.**
 
 ## Methods
-**Extracts.** Ginger and turmeric were obtained as dried pieces, washed, dried and coarsely ground. 20 g of ginger or turmeric powder in 500 mL of 1 M HCl, stirred for 1 h, left for 24 h, filtered on Whatman paper, without heating. Test solutions were diluted from these stocks into the 1.5 M HCl medium. Concentrations (mg/L) are therefore plant powder equivalents (stock: 40 g/L), not dry extract.
+**Extracts.** Ginger and turmeric were obtained as dried pieces, washed, dried and coarsely ground. 20 g of ginger or turmeric powder in 500 mL of 1 M HCl, stirred for 1 h, left for 24 h, filtered on Whatman paper, without heating. Test concentrations were obtained by diluting these stocks. How the final acid concentration was kept at 1.5 M is not documented (adding the 1 M stock to 1.5 M HCl would give about 1.49 M at 1000 mg/L). Concentrations (mg/L) are therefore plant powder equivalents (stock: 40 g/L), not dry extract.
 
 **Test conditions.** 50 mL of solution per coupon, not replaced during the 24 h. Room temperature (not recorded). One coupon per condition, no independent replicates. The same blank values are reported for both extracts.
 
@@ -23,13 +23,13 @@ Gravimetry (mass loss), open circuit potential and potentiodynamic polarization,
 
 Mass loss was measured on the same coupon at each step: removed at 4, 8, 12, 16, 20 and 24 h, washed, scrubbed with an abrasive pad, weighed and reimmersed (author's account; the thesis text mentions a soft toothbrush). Values are therefore cumulative, and scrubbing may remove some metal and disturb the inhibitor film. Time points are not independent, and the metal lost to scrubbing alone was not measured.
 
-## Main gravimetric results (4 h)
-| Extract | Best concentration | Inhibition efficiency |
+## Main gravimetric results (4 h, single coupon per condition)
+| Extract | Highest tested efficiency at | Inhibition efficiency |
 |---|---|---|
 | Ginger | 800 mg/L | 73.5 % |
 | Turmeric | 1000 mg/L | 89.2 % |
 
-The response is not monotonic with concentration for either extract.
+The response is not monotonic with concentration for either extract. Without replicates these values do not establish an optimum or a difference between the two extracts. Rates after 4 h are cumulative averages, not instantaneous rates.
 
 Mass losses were recorded to 0.01 g. At the lowest values (0.02 g) this gives a wide uncertainty: turmeric at 1000 mg/L, 4 h, lies roughly between 86 and 92 %. Raw mass losses and areas are included for both extracts and the blank (`data/mass_loss_*_raw.csv`). All ginger rates in the thesis match them.
 
@@ -47,7 +47,7 @@ Raw curve points are available for ginger at 800 mg/L only (`data/polarization_g
 ## Open questions
 1. **Langmuir fit.** With all five concentrations at 4 h, the fit is poor (R2 = 0.39 ginger, 0.12 turmeric, with a negative slope for turmeric). The thesis values of Kads and free energy of adsorption are not reproduced.
 2. **Gravimetry vs polarization.** The blank corrosion rate is about 34 mm/y by mass loss and 0.17 mm/y by Tafel analysis. The gap is unexplained.
-3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors.
+3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors, and the data are not sufficient to classify either extract.
 4. **Immersion time.** Mass loss was measured cumulatively at 4, 8, 12, 16, 20 and 24 h. The thesis statements "4 h for all tests" and "after 24 hours" are both inaccurate.
 5. **Units.** Rates are labelled mg/cm2.h in one table; the values are consistent with g/cm2.h.
 6. **One value differs from the original spreadsheet.** Turmeric, 400 mg/L, 16 h: the spreadsheet gives a rate of 0.002464 g/cm2.h and an efficiency of -1.25 %; the thesis table gives 0.002422 and +0.43 %. The spreadsheet value follows from the recorded mass loss (0.60 g).

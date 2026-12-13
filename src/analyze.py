@@ -5,10 +5,22 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parents[1]
-DENSITY = 7.85  # g/cm3, carbon steel
+DENSITY = 7.85  # g/cm3, carbon steel (the VoltaMaster reports used 7.8)
+EQ_WEIGHT = 27.92  # g per equivalent, Fe -> Fe2+
+(root / "figures").mkdir(exist_ok=True)
 ts = pd.read_csv(root / "data/gravimetric_timeseries.csv")
 blank = ts[ts.c_mg_L == 0].set_index(["extract", "time_h"]).rate_g_cm2_h
 ts["ie_pct"] = [100 * (1 - r.rate_g_cm2_h / blank[(r.extract, r.time_h)]) for r in ts.itertuples()]
+# Use the recorded mass loss where it disagrees with the thesis table (turmeric, 400 mg/L, 16 h).
+rt = pd.read_csv(root / "data/mass_loss_turmeric_raw.csv")
+rt["raw"] = rt.mass_loss_g / (rt.area_cm2 * rt.time_h)
+rt = rt.set_index(["c_mg_L", "time_h"]).raw
+for i, r in ts[(ts.extract == "turmeric") & (ts.c_mg_L > 0)].iterrows():
+    v = rt[(r.c_mg_L, r.time_h)]
+    if abs(v - r.rate_g_cm2_h) > 5e-6:
+        print(f"Corrected from raw data: turmeric {r.c_mg_L} mg/L {r.time_h} h: {r.rate_g_cm2_h:.6f} -> {v:.6f}")
+        ts.loc[i, "rate_g_cm2_h"] = v
+        ts.loc[i, "ie_pct"] = 100 * (1 - v / blank[("turmeric", r.time_h)])
 bad = ts[(ts.c_mg_L > 0) & ((ts.ie_pct - ts.ie_reported_pct).abs() > 0.3)]
 print("Efficiency mismatches (>0.3 points):\n", bad.to_string(index=False) if len(bad) else "none")
 
@@ -35,13 +47,13 @@ for a, (name, d) in zip(axs, ts.groupby("extract")):
     for c, s in d.groupby("c_mg_L"):
         a.plot(s.time_h, s.rate_g_cm2_h, "o-", label=f"{c} mg/L")
     a.set_title(name); a.set_xlabel("Immersion time (h)")
-axs[0].set_ylabel("Corrosion rate (g/cm2.h)"); axs[1].legend(fontsize=8)
+axs[0].set_ylabel("Average cumulative rate (g/cm2.h)"); axs[1].legend(fontsize=8)
 fig.tight_layout(); fig.savefig(root / "figures/rate_vs_time.png", dpi=200)
 
 p = pd.read_csv(root / "data/polarization.csv")
-p["ie_pct"] = 100 * (1 - p.icorr_nA_cm2 / p.icorr_nA_cm2[0])
-p["ecorr_shift_mV"] = p.ecorr_mV - p.ecorr_mV[0]
-p["rate_mm_y_from_icorr"] = 3.27e-3 * (p.icorr_nA_cm2 / 1000) * 27.92 / DENSITY
+p["ie_pct"] = 100 * (1 - p.icorr_nA_cm2 / p.icorr_nA_cm2[p.c_mg_L == 0].iloc[0])
+p["ecorr_shift_mV"] = p.ecorr_mV - p.ecorr_mV[p.c_mg_L == 0].iloc[0]
+p["rate_mm_y_from_icorr"] = 3.27e-3 * (p.icorr_nA_cm2 / 1000) * EQ_WEIGHT / DENSITY
 print(p.round(4).to_string(index=False))
 
 raw = pd.read_csv(root / "data/polarization_ginger800_raw.csv")
