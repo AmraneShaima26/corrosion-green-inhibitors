@@ -15,12 +15,14 @@ ts["ie_pct"] = [100 * (1 - r.rate_g_cm2_h / blank[(r.extract, r.time_h)]) for r 
 rt = pd.read_csv(root / "data/mass_loss_turmeric_raw.csv")
 rt["raw"] = rt.mass_loss_g / (rt.area_cm2 * rt.time_h)
 rt = rt.set_index(["c_mg_L", "time_h"]).raw
+g0 = pd.read_csv(root / "data/mass_loss_ginger_raw.csv").query("c_mg_L == 0").set_index("time_h")
+blank_raw = g0.mass_loss_g / (g0.area_cm2 * g0.index)  # unrounded blank rates
 for i, r in ts[(ts.extract == "turmeric") & (ts.c_mg_L > 0)].iterrows():
     v = rt[(r.c_mg_L, r.time_h)]
     if abs(v - r.rate_g_cm2_h) > 5e-6:
         print(f"Corrected from raw data: turmeric {r.c_mg_L} mg/L {r.time_h} h: {r.rate_g_cm2_h:.6f} -> {v:.6f}")
         ts.loc[i, "rate_g_cm2_h"] = v
-        ts.loc[i, "ie_pct"] = 100 * (1 - v / blank[("turmeric", r.time_h)])
+        ts.loc[i, "ie_pct"] = 100 * (1 - v / blank_raw[r.time_h])
 bad = ts[(ts.c_mg_L > 0) & ((ts.ie_pct - ts.ie_reported_pct).abs() > 0.3)]
 print("Efficiency mismatches (>0.3 points):\n", bad.to_string(index=False) if len(bad) else "none")
 
