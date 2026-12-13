@@ -76,3 +76,12 @@ g["rate_from_raw"] = g.mass_loss_g / (g.area_cm2 * g.time_h)
 off = g[(g.rate_from_raw - g.rate_g_cm2_h).abs() > 5e-6]
 print("Ginger: rows where raw and tabulated rates differ by > 5e-6:")
 print(off[["c_mg_L", "time_h", "mass_loss_g", "area_cm2", "rate_g_cm2_h", "rate_from_raw"]].to_string(index=False) if len(off) else "none")
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.5))
+for n in ("blank", "ginger800", "turmeric1000"):
+    c = pd.read_csv(root / f"data/pol_{n}.csv")
+    o = pd.read_csv(root / f"data/ocp_{n}.csv")
+    a1.semilogy(c.potential_V * 1000, c.current_A_cm2.abs() + 1e-10, label=n)  # offset keeps zeros visible
+    a2.plot(o.time_s, o.potential_V * 1000, label=n)
+a1.set_xlabel("E (mV)"); a1.set_ylabel("|i| (A/cm2)"); a2.set_xlabel("t (s)"); a2.set_ylabel("OCP (mV)")
+a1.legend(); a2.legend(); fig.tight_layout(); fig.savefig(root / "figures/electrochemistry_raw.png", dpi=200)

@@ -38,7 +38,11 @@ The tabulated Ecorr, Rp, Tafel slopes and icorr match the instrument reports. Th
 
 Read the inhibition efficiencies (99.2 % ginger, 99.6 % turmeric) with caution: the turmeric curve is very noisy, with several current minima, and the Tafel results depend on the fitting window (two fits of the blank give icorr of 14.1 and 14.4 uA/cm2, and a cathodic slope of -22 and -33 mV/decade; values from the two instrument text reports, whose raw curve is not included).
 
-Only a partial curve segment (279 to 473 mV) is included, for ginger at 800 mg/L (`data/polarization_ginger800_raw.csv`). The Tafel analyses cannot be reproduced from the files in this repository.
+Full polarization and OCP curves for the three conditions were extracted from the original VoltaLab `.CRV` files (`data/pol_*.csv`, `data/ocp_*.csv`, figure `figures/electrochemistry_raw.png`). They show:
+- A potential step of 2.4 mV every 2.4 s, that is a scan rate of 1 mV/s (60 mV/min), not the 10 mV/min stated in the thesis.
+- With turmeric, current densities stay below 0.25 uA/cm2, change in steps of 10 nA and cross zero several times. The signal is at the resolution limit of the recording, so the Tafel fit, Rp and the 99.6 % efficiency are **not reliable**.
+- The ginger curve is smoother, but its currents are also very low (median about 0.5 uA/cm2).
+- Why the currents collapse and Ecorr differs from OCP is not known. Electrode contact, reference electrode and exposed area should be checked.
 
 The corrosion rate from icorr uses a density of 7.85 g/cm3 (the instrument used 7.8) and an equivalent weight of 27.92 g.
 
@@ -49,7 +53,7 @@ The corrosion rate from icorr uses a density of 7.85 g/cm3 (the instrument used 
 ## Open questions
 1. **Langmuir fit.** Surface coverage is assumed equal to efficiency/100; it was not measured. With all five concentrations at 4 h, the fit is poor (R2 = 0.39 ginger, 0.12 turmeric, with a negative slope for turmeric). The thesis values of Kads and free energy of adsorption are not reproduced.
 2. **Gravimetry vs polarization.** The blank corrosion rate is about 34 mm/y by mass loss and 0.17 mm/y by Tafel analysis. The gap is unexplained.
-3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV, read from the thesis figures and instrument screenshots; the OCP data points are not included). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors, and the data are not sufficient to classify either extract.
+3. **Corrosion potentials.** Ecorr with inhibitor (+378 and +51 mV) is far from the open circuit values (about -130 and -191 mV, see `data/ocp_*.csv`). The positive Ecorr shift does not support the thesis classification as cathodic inhibitors, and the data are not sufficient to classify either extract.
 4. **Immersion time.** Mass loss was measured cumulatively at 4, 8, 12, 16, 20 and 24 h. The thesis protocol says all tests lasted 4 h, and its table captions say "after 24 hours" although the rows cover 4 to 24 h.
 5. **Units.** Rates are labelled mg/cm2.h in one table; the values are consistent with g/cm2.h.
 6. **One value differs from the original spreadsheet.** Turmeric, 400 mg/L, 16 h: the spreadsheet gives a rate of 0.002464 g/cm2.h and an efficiency of -1.25 %; the thesis table gives 0.002422 and +0.43 %. The spreadsheet value follows from the recorded mass loss (0.60 g).
